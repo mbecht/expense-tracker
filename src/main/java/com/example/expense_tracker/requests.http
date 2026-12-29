@@ -17,17 +17,6 @@ Content-Type: application/json
     "name": ""
 }
 
-### Create a category with an existing name (should return 400 Bad Request)
-POST http://localhost:8080/api/categories
-Content-Type: application/json
-
-{
-    "name": "Food"
-}
-
-### Delete a category
-DELETE http://localhost:8080/api/categories/2
-
 ### Delete a non-existing category (should return 400 Bad Request)
 DELETE http://localhost:8080/api/categories/999
 
@@ -38,3 +27,129 @@ Content-Type: application/json
 {
     "name": "Transportation"
 }
+
+### Delete a category
+DELETE http://localhost:8080/api/categories/2
+
+### Create an expense
+POST http://localhost:8080/api/expenses
+Content-Type: application/json
+
+{
+    "amount": 12.50,
+    "description": "Lunch",
+    "date": "2026-12-28",
+    "categoryId": 5
+}
+
+### Create a second expense
+POST http://localhost:8080/api/expenses
+Content-Type: application/json
+
+{
+    "amount": 20.00,
+    "description": "Dinner",
+    "date": "2026-12-28",
+    "categoryId": 5
+}
+
+### Create a third expense in November 2026
+POST http://localhost:8080/api/expenses
+Content-Type: application/json
+
+{
+    "amount": 5.00,
+    "description": "Snack",
+    "date": "2026-11-28",
+    "categoryId": 5
+}
+
+### Create a Transportation expense
+POST http://localhost:8080/api/expenses
+Content-Type: application/json
+
+{
+    "amount": 15.00,
+    "description": "Taxi",
+    "date": "2026-12-28",
+    "categoryId": 6
+}
+
+### Create a November Transportation expense
+POST http://localhost:8080/api/expenses
+Content-Type: application/json
+{
+    "amount": 10.00,
+    "description": "Bus",
+    "date": "2026-11-28",
+    "categoryId": 6
+}
+
+### Create an expense with invalid amount (should return 400 Bad Request)
+POST http://localhost:8080/api/expenses
+Content-Type: application/json
+
+{
+    "amount": -5.00,
+    "description": "Invalid Expense",
+    "date": "2026-12-28",
+    "categoryId": 5
+}
+
+### Create an expense with invalid category (should return 400 Bad Request)
+POST http://localhost:8080/api/expenses
+Content-Type: application/json
+
+{
+    "amount": 10.00,
+    "description": "Invalid Category Expense",
+    "date": "2026-12-28",
+    "categoryId": 999
+}
+
+### Create an expense with invalid date (should return 400 Bad Request)
+POST http://localhost:8080/api/expenses
+Content-Type: application/json
+
+{
+    "amount": 10.00,
+    "description": "Invalid Date Expense",
+    "date": "2029-12-28",
+    "categoryId": 5
+}
+
+### List expenses
+GET http://localhost:8080/api/expenses
+
+
+### Update an expense
+PUT http://localhost:8080/api/expenses/1
+Content-Type: application/json
+
+{
+    "amount": 15.00,
+    "description": "Updated Lunch",
+    "date": "2026-12-28",
+    "categoryId": 5
+}
+
+### Delete an expense
+DELETE http://localhost:8080/api/expenses/1
+
+### List all expenses
+GET http://localhost:8080/api/expenses
+
+### List all expenses in December 2026
+GET http://localhost:8080/api/expenses?month=2026-12
+
+### list all expenses for category 5
+GET http://localhost:8080/api/expenses?categoryId=5
+
+### List all expenses in December 2026 for category 5
+GET http://localhost:8080/api/expenses?month=2026-12&categoryId=5
+
+### Try to list expenses in invalid month (should return 400 Bad Request)
+GET http://localhost:8080/api/expenses?month=2026-13
+
+### Try to delete a category that has associated expenses (should return 400 Bad Request)
+DELETE http://localhost:8080/api/categories/5
