@@ -1,4 +1,10 @@
-### Create a Category
+### CATEGORY REQUESTS
+########################
+
+### List categories
+GET http://localhost:8080/api/categories
+
+### Create a category (succeedes if name is unique, otherwise return 409 Conflict)
 POST http://localhost:8080/api/categories
 Content-Type: application/json
 
@@ -6,8 +12,13 @@ Content-Type: application/json
     "name": "Food"
 }
 
-### List categories
-GET http://localhost:8080/api/categories
+### Create a second category with a different name (success if name is unique, otherwise return 409 Conflict)
+POST http://localhost:8080/api/categories
+Content-Type: application/json
+
+{
+    "name": "Transportation"
+}
 
 ### Create a blank category (should return 400 Bad Request)
 POST http://localhost:8080/api/categories
@@ -17,21 +28,16 @@ Content-Type: application/json
     "name": ""
 }
 
-### Delete a non-existing category (should return 400 Bad Request)
+### Delete a non-existing category (should return 404 Not Found)
 DELETE http://localhost:8080/api/categories/999
 
-### Create a new category with a different name (should succeed)
-POST http://localhost:8080/api/categories
-Content-Type: application/json
+### EXPENSE REQUESTS
+########################
 
-{
-    "name": "Transportation"
-}
+### List expenses
+GET http://localhost:8080/api/expenses
 
-### Delete a category
-DELETE http://localhost:8080/api/categories/2
-
-### Create an expense
+### Create an expense (succeedes if amount is positive, category exists, and date is valid)
 POST http://localhost:8080/api/expenses
 Content-Type: application/json
 
@@ -42,7 +48,7 @@ Content-Type: application/json
     "categoryId": 5
 }
 
-### Create a second expense
+### Create a second expense (succeedes if amount is positive, category exists, and date is valid)
 POST http://localhost:8080/api/expenses
 Content-Type: application/json
 
@@ -53,7 +59,7 @@ Content-Type: application/json
     "categoryId": 5
 }
 
-### Create a third expense in November 2026
+### Create a third expense in November 2026 (succeeds if amount is positive, category exists, and date is valid)
 POST http://localhost:8080/api/expenses
 Content-Type: application/json
 
@@ -64,7 +70,7 @@ Content-Type: application/json
     "categoryId": 5
 }
 
-### Create a Transportation expense
+### Create a Transportation expense (succeeds if amount is positive, category exists, and date is valid)
 POST http://localhost:8080/api/expenses
 Content-Type: application/json
 
@@ -75,14 +81,14 @@ Content-Type: application/json
     "categoryId": 6
 }
 
-### Create a November Transportation expense
+### Create a November Transportation expense (succeeds if amount is positive, category exists, and date is valid)
 POST http://localhost:8080/api/expenses
 Content-Type: application/json
 {
     "amount": 10.00,
     "description": "Bus",
     "date": "2026-11-28",
-    "categoryId": 6
+    "categoryId": 9
 }
 
 ### Create an expense with invalid amount (should return 400 Bad Request)
@@ -96,7 +102,7 @@ Content-Type: application/json
     "categoryId": 5
 }
 
-### Create an expense with invalid category (should return 400 Bad Request)
+### Create an expense with invalid category (should return 404 Not Found)
 POST http://localhost:8080/api/expenses
 Content-Type: application/json
 
@@ -118,11 +124,7 @@ Content-Type: application/json
     "categoryId": 5
 }
 
-### List expenses
-GET http://localhost:8080/api/expenses
-
-
-### Update an expense
+### Update an expense (succeedes if amount is positive, category exists, and date is valid)
 PUT http://localhost:8080/api/expenses/1
 Content-Type: application/json
 
@@ -133,7 +135,7 @@ Content-Type: application/json
     "categoryId": 5
 }
 
-### Delete an expense
+### Delete an expense (succeedes if expense exists, otherwise return 404 Not Found)
 DELETE http://localhost:8080/api/expenses/1
 
 ### List all expenses
@@ -142,7 +144,7 @@ GET http://localhost:8080/api/expenses
 ### List all expenses in December 2026
 GET http://localhost:8080/api/expenses?month=2026-12
 
-### list all expenses for category 5
+### List all expenses for category 5
 GET http://localhost:8080/api/expenses?categoryId=5
 
 ### List all expenses in December 2026 for category 5
@@ -151,5 +153,5 @@ GET http://localhost:8080/api/expenses?month=2026-12&categoryId=5
 ### Try to list expenses in invalid month (should return 400 Bad Request)
 GET http://localhost:8080/api/expenses?month=2026-13
 
-### Try to delete a category that has associated expenses (should return 400 Bad Request)
+### Try to delete a category that has associated expenses (should return 409 Conflict)
 DELETE http://localhost:8080/api/categories/5

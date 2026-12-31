@@ -1,5 +1,7 @@
 package com.example.expense_tracker.category;
 
+import com.example.expense_tracker.common.ResourceConflictException;
+import com.example.expense_tracker.common.ResourceNotFoundException;
 import com.example.expense_tracker.expense.ExpenseRepository;
 import java.util.List;
 import org.springframework.stereotype.Service;
@@ -17,7 +19,7 @@ public class CategoryService {
 
     public CategoryResponse create(CategoryRequest categoryRequest) {
         if (categoryRepository.existsByNameIgnoreCase(categoryRequest.name())) {
-            throw new IllegalStateException("Category with the same name already exists.");
+            throw new ResourceConflictException("Category with the same name already exists.");
         }
         Category category = new Category(categoryRequest.name());
         Category saved = categoryRepository.save(category);
@@ -36,10 +38,10 @@ public class CategoryService {
 
     public void delete(Long id) {
         if (expenseRepository.existsByCategoryId(id)) {
-            throw new IllegalStateException("Cannot delete category with associated expenses.");
+            throw new ResourceConflictException("Cannot delete category with associated expenses.");
         }
         if (!categoryRepository.existsById(id)) {
-            throw new IllegalArgumentException("Category with the given ID does not exist.");
+            throw new ResourceNotFoundException("Category " + id + " was not found.");
         }
         categoryRepository.deleteById(id);
     }

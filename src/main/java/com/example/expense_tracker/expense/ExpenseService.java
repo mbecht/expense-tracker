@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.example.expense_tracker.category.Category;
 import com.example.expense_tracker.category.CategoryRepository;
+import com.example.expense_tracker.common.ResourceNotFoundException;
 
 @Service
 public class ExpenseService {
@@ -82,17 +83,17 @@ public class ExpenseService {
 
     private Expense findExpense(Long id) {
         return expenseRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Expense with the given ID does not exist."));
+                .orElseThrow(() -> new ResourceNotFoundException("Expense " + id + " was not found."));
     }
 
     private Category findCategory(Long id) {
         return categoryRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Category with the given ID does not exist."));
+                .orElseThrow(() -> new ResourceNotFoundException("Category " + id + " was not found."));
     }
 
     public void delete(Long id) {
         if (!expenseRepository.existsById(id)) {
-            throw new IllegalArgumentException("Expense with the given ID does not exist.");
+            throw new ResourceNotFoundException("Expense " + id + " was not found.");
         }
         expenseRepository.deleteById(id);
     }
