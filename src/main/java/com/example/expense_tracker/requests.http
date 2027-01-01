@@ -155,3 +155,69 @@ GET http://localhost:8080/api/expenses?month=2026-13
 
 ### Try to delete a category that has associated expenses (should return 409 Conflict)
 DELETE http://localhost:8080/api/categories/5
+
+### BUDGET REQUESTS
+########################
+
+### Set a budget
+PUT http://localhost:8080/api/budgets
+Content-Type: application/json
+
+{
+    "categoryId": 5,
+    "month": "2027-03",
+    "limit": 400.00
+}
+
+### Update the budget with a higher limit
+PUT http://localhost:8080/api/budgets
+Content-Type: application/json
+
+{
+    "categoryId": 5,
+    "month": "2027-03",
+    "limit": 450.00
+}
+
+### Set a budget with a new month
+PUT http://localhost:8080/api/budgets
+Content-Type: application/json
+
+{
+    "categoryId": 5,
+    "month": "2027-04",
+    "limit": 500.00
+}
+
+### Set a budget with an invalid category (should return 404 Not Found)
+PUT http://localhost:8080/api/budgets
+Content-Type: application/json
+
+{
+    "categoryId": 999,
+    "month": "2027-03",
+    "limit": 400.00
+}
+
+### Set a budget with empty limit (should return 400 Bad Request)
+PUT http://localhost:8080/api/budgets  
+Content-Type: application/json
+
+{
+    "categoryId": 5,
+    "month": "2027-03",
+    "limit": null
+}
+
+### Set a budget with 0 limit (should return 400 Bad Request)
+PUT http://localhost:8080/api/budgets
+Content-Type: application/json
+
+{
+    "categoryId": 5,
+    "month": "2027-03",
+    "limit": 0.00
+}
+
+### Delete a category that has only a budget (expect 409 Conflict)
+DELETE http://localhost:8080/api/categories/5
